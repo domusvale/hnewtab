@@ -4,7 +4,7 @@
    localStorage, and the last downloaded data in IndexedDB so the page shows instantly and offline.
    Background: Bing photo of the day (through bing.biturl.top, which allows CORS) or a solid colour. */
 'use strict';
-const VER='1.0.3';
+const VER='1.0.4';
 const CLIENT_ID='975088999698-qgfq11h7vq2asjo0808093d2pmbrvjn7.apps.googleusercontent.com';
 const SCOPE='https://www.googleapis.com/auth/drive.appdata email';
 const API='https://www.googleapis.com/drive/v3/files',FILE='hnewtab.json';
@@ -19,7 +19,7 @@ const EN={'찾기':'Find','새로 고침':'Refresh','설정':'Settings','그룹'
 '크롬 확장 HNewTab 의 바로가기를 Google Drive 에서 불러와 봅니다.':'See the shortcuts of the HNewTab Chrome extension, loaded from your Google Drive.',
 'Google 로 로그인':'Sign in with Google','닫기':'Close','바로가기 이름 (초성도 됩니다)':'Shortcut name',
 '배경':'Background','오늘의 사진':'Photo of the day','단색':'Solid color','← 이전 사진':'← Previous','다음 사진 →':'Next →','색':'Color','어둡게':'Dim',
-'바로가기':'Shortcuts','새 탭에서 열기':'Open in a new tab','시계 보이기':'Show clock','계정':'Account','지금 새로 고침':'Refresh now','로그아웃':'Sign out',
+'바로가기':'Shortcuts','시계':'Clock','새 탭에서 열기':'Open in a new tab','시계 보이기':'Show clock','계정':'Account','지금 새로 고침':'Refresh now','로그아웃':'Sign out',
 '보기 전용입니다. 바로가기·아이콘·그룹은 크롬 확장 HNewTab 에서 고치면 Drive 동기화로 여기에 나타납니다. 이 기기에는 마지막으로 받은 내용이 저장돼 로그인 없이도 바로 보입니다.':
 'View only. Edit shortcuts, icons and groups in the HNewTab Chrome extension; Drive sync brings them here. This device keeps the last copy, so the page shows at once, even signed out.',
 '오전':'AM','오후':'PM','받는 중…':'Loading…','최신입니다':'Up to date','새 내용을 받았습니다':'Updated','로그인이 필요합니다':'Sign-in needed',
