@@ -4,7 +4,7 @@
    localStorage, and the last downloaded data in IndexedDB so the page shows instantly and offline.
    Background: Bing photo of the day (through bing.biturl.top, which allows CORS) or a solid colour. */
 'use strict';
-const VER='1.0.2';
+const VER='1.0.3';
 const CLIENT_ID='975088999698-qgfq11h7vq2asjo0808093d2pmbrvjn7.apps.googleusercontent.com';
 const SCOPE='https://www.googleapis.com/auth/drive.appdata email';
 const API='https://www.googleapis.com/drive/v3/files',FILE='hnewtab.json';
@@ -264,8 +264,10 @@ async function applyBg(){
     ph.style.backgroundImage='url("'+url.replace(/"/g,'%22')+'")';cr.hidden=false;cr.textContent=b.copy;cr.href=okUrl(b.link)?b.link:'https://www.bing.com/';
   }catch(e){if(tk===bgTok){ph.style.backgroundImage='';cr.hidden=true;toast($t('오늘의 사진을 받지 못해 단색으로 보입니다.'))}}
 }
-let lastPortrait=innerHeight>innerWidth*1.1,rsT=0;
-addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(()=>{render();const p=innerHeight>innerWidth*1.1;if(p!==lastPortrait){lastPortrait=p;applyBg()}},150)});
+// a phone's toolbar hiding / showing while scrolling changes only the height: nothing to redo then
+let lastPortrait=innerHeight>innerWidth*1.1,lastW=innerWidth,rsT=0;
+addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(()=>{if(innerWidth===lastW)return;lastW=innerWidth;render();
+  const p=innerHeight>innerWidth*1.1;if(p!==lastPortrait){lastPortrait=p;applyBg()}},150)});
 
 /* ---------- settings ---------- */
 function fillSet(){

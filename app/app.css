@@ -7,7 +7,9 @@ html,body{margin:0;min-height:100%} /* no overflow on html: it would make body i
 body{background:#1d3550;color:var(--ink);font-size:15px;line-height:1.45;overflow-x:hidden;-webkit-tap-highlight-color:transparent;font-family:var(--fUi)}
 button,input,select{font:inherit;color:inherit}
 [hidden]{display:none!important}
-#photo,#dim{position:fixed;inset:0;pointer-events:none}
+/* the background is as tall as the screen with the browser toolbar HIDDEN (lvh) from the start, so a toolbar sliding
+   in or out while scrolling only covers / uncovers its bottom edge instead of resizing (and shifting) the photo */
+#photo,#dim{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;pointer-events:none}
 #photo{background:#1d3550 center/cover no-repeat;transition:opacity .5s;z-index:-2}
 #dim{background:#000;opacity:.15;z-index:-1}
 
