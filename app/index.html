@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d3550">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>HNewTab</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon128.png">
+<link rel="apple-touch-icon" href="icon180.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="photo"></div><div id="dim"></div>
+
+<header id="bar">
+  <button type="button" class="ib" id="findBtn" title="찾기" aria-label="찾기"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
+  <span class="sp"></span>
+  <span id="state" class="state" hidden></span>
+  <button type="button" class="ib" id="syncBtn" title="새로 고침" aria-label="새로 고침"><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.8 4.5v3.9h-3.9"/></svg></button>
+  <button type="button" class="ib" id="setBtn" title="설정" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8"/></svg></button>
+</header>
+
+<main id="main">
+  <section id="top">
+    <div id="time"></div><div id="date"></div>
+  </section>
+  <nav id="groups" aria-label="그룹"></nav>
+  <div id="pages"><div id="grid" class="grid"></div></div>
+  <section id="login" hidden>
+    <h1>HNewTab</h1>
+    <p>크롬 확장 HNewTab 의 바로가기를 Google Drive 에서 불러와 봅니다.</p>
+    <button type="button" class="btn pri" id="loginBtn">Google 로 로그인</button>
+    <p class="note" id="loginErr"></p>
+  </section>
+</main>
+
+<a id="credit" target="_blank" rel="noopener"></a>
+
+<dialog id="fd"><div class="dh"><h2 id="fdName"></h2><button type="button" class="ib" id="fdClose" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="fgrid" class="grid"></div></dialog>
+
+<dialog id="find">
+  <input id="fq" type="search" placeholder="바로가기 이름 (초성도 됩니다)" autocomplete="off" spellcheck="false" enterkeyhint="go">
+  <div id="fr" role="listbox"></div>
+</dialog>
+
+<dialog id="set">
+  <div class="dh"><h2>설정</h2><button type="button" class="ib" id="setClose" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <h4>배경</h4>
+  <div class="seg" id="bgKind"><button type="button" data-v="bing">오늘의 사진</button><button type="button" data-v="color">단색</button></div>
+  <div class="row" id="bingRow"><button type="button" class="btn" id="bgPrev">← 이전 사진</button><button type="button" class="btn" id="bgNext">다음 사진 →</button></div>
+  <label class="row2" id="colorRow">색 <input type="color" id="bgColor"></label>
+  <label class="row2">어둡게 <input type="range" id="dimR" min="0" max="80" step="5"></label>
+  <h4>바로가기</h4>
+  <label class="chk"><input type="checkbox" id="newTab"> 새 탭에서 열기</label>
+  <label class="chk"><input type="checkbox" id="showClock"> 시계 보이기</label>
+  <h4>계정</h4>
+  <p class="note" id="acct"></p>
+  <div class="row"><button type="button" class="btn" id="reload">지금 새로 고침</button><button type="button" class="btn" id="logout">로그아웃</button></div>
+  <p class="note">보기 전용입니다. 바로가기·아이콘·그룹은 크롬 확장 HNewTab 에서 고치면 Drive 동기화로 여기에 나타납니다. 이 기기에는 마지막으로 받은 내용이 저장돼 로그인 없이도 바로 보입니다.</p>
+  <p class="ver">HNewTab Web <span id="ver"></span></p>
+</dialog>
+
+<div id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

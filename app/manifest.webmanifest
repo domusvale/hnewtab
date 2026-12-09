@@ -1,0 +1,14 @@
+{
+  "name": "HNewTab",
+  "short_name": "HNewTab",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d3550",
+  "theme_color": "#1d3550",
+  "icons": [
+    {"src": "icon128.png", "sizes": "128x128", "type": "image/png"},
+    {"src": "icon180.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "icon512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
