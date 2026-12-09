@@ -11,7 +11,7 @@ h1{font-size:26px}h2{font-size:19px;margin-top:32px}li{margin:4px 0}a{color:#1a5
 </head>
 <body>
 <h1>HNewTab 개인정보처리방침</h1>
-<p>최종 수정: 2026-12-09</p>
+<p>최종 수정: 2026-12-10</p>
 
 <h2>수집하거나 보내는 정보</h2>
 <ul>
@@ -19,6 +19,7 @@ h1{font-size:26px}h2{font-size:19px;margin-top:32px}li{margin:4px 0}a{color:#1a5
 <li>바로가기·그룹·폴더·아이콘·설정·배경 사진은 사용자의 브라우저 안(chrome.storage)에 저장됩니다.</li>
 <li>사용자가 Google Drive 동기화를 켜면, 위 데이터(배경 사진 제외)를 <b>사용자 본인의 Google Drive 앱 전용 숨김 공간(appDataFolder)</b>에 저장하고 읽습니다. 이를 위해 Google 권한 <code>drive.appdata</code>(이 앱이 만든 숨김 공간만 접근)와 <code>email</code>(어느 계정으로 연결했는지 설정 화면에 표시)만 요청합니다. 사용자의 다른 Drive 파일은 보거나 바꿀 수 없습니다.</li>
 <li>Google 이 발급한 접근 토큰은 브라우저 메모리(세션)에만 보관되고 디스크에 저장되지 않습니다.</li>
+<li><b>웹 버전</b>(<a href="app/">HNewTab Web</a>)은 같은 Drive 파일을 <b>읽기만</b> 합니다. 받은 바로가기와 1시간짜리 접근 토큰은 그 기기 브라우저(IndexedDB·localStorage)에만 저장되고, 로그아웃하면 지워집니다. 오늘의 사진 주소는 bing.biturl.top 을 거쳐 받습니다.</li>
 <li>아이콘 찾기·날씨·오늘의 사진을 위해 해당 서비스(바로가기 사이트, 아이콘 검색 서비스, 날씨 서비스, Bing)에 검색어·사이트 주소·도시 좌표를 요청합니다. 그 외 방문 기록이나 탭 내용은 읽지 않습니다.</li>
 </ul>
 
@@ -40,6 +41,7 @@ h1{font-size:26px}h2{font-size:19px;margin-top:32px}li{margin:4px 0}a{color:#1a5
 <li>Shortcuts, groups, folders, icons, settings and background photos are stored inside the user's browser (chrome.storage).</li>
 <li>If the user turns on Google Drive sync, that data (except background photos) is stored in and read from the app's own hidden folder (appDataFolder) in the <b>user's own Google Drive</b>. Only the scopes <code>drive.appdata</code> and <code>email</code> are requested; the extension cannot see or change any other Drive files.</li>
 <li>Access tokens issued by Google are kept in browser session memory only.</li>
+<li>The web version (<a href="app/">HNewTab Web</a>) only <b>reads</b> the same Drive file. The shortcuts it receives and its one-hour access token are stored only in that device's browser (IndexedDB, localStorage) and are removed on sign-out. The photo of the day is looked up through bing.biturl.top.</li>
 <li>User data is not sold, shared with third parties, or used for advertising or analytics.</li>
 <li>HNewTab's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
 <li>Access can be revoked at any time with "연결 끊기" in the settings or at <a href="https://myaccount.google.com/permissions">Google Account → Third-party access</a>.</li>
