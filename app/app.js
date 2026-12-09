@@ -4,7 +4,7 @@
    localStorage, and the last downloaded data in IndexedDB so the page shows instantly and offline.
    Background: Bing photo of the day (through bing.biturl.top, which allows CORS) or a solid colour. */
 'use strict';
-const VER='1.0.1';
+const VER='1.0.2';
 const CLIENT_ID='975088999698-qgfq11h7vq2asjo0808093d2pmbrvjn7.apps.googleusercontent.com';
 const SCOPE='https://www.googleapis.com/auth/drive.appdata email';
 const API='https://www.googleapis.com/drive/v3/files',FILE='hnewtab.json';

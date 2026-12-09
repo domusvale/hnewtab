@@ -3,7 +3,7 @@
   --icFx:none;--lbC:#fff;--lbS:12px;--lbL:2;--lbW:400;--lbFx:0 1px 4px rgba(0,0,0,.55);--hov:rgba(255,255,255,.12);
   --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;min-height:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
+html,body{margin:0;min-height:100%} /* no overflow on html: it would make body its own scroller and break pull-to-refresh on phones */
 body{background:#1d3550;color:var(--ink);font-size:15px;line-height:1.45;overflow-x:hidden;-webkit-tap-highlight-color:transparent;font-family:var(--fUi)}
 button,input,select{font:inherit;color:inherit}
 [hidden]{display:none!important}
