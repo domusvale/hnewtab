@@ -3,7 +3,7 @@
   --icFx:none;--lbC:#fff;--lbS:12px;--lbL:2;--lbW:400;--lbFx:0 1px 4px rgba(0,0,0,.55);--hov:rgba(255,255,255,.12);
   --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;min-height:100%}
+html,body{margin:0;min-height:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
 body{background:#1d3550;color:var(--ink);font-size:15px;line-height:1.45;overflow-x:hidden;-webkit-tap-highlight-color:transparent;font-family:var(--fUi)}
 button,input,select{font:inherit;color:inherit}
 [hidden]{display:none!important}
@@ -36,7 +36,7 @@ button,input,select{font:inherit;color:inherit}
 #groups button[aria-current=true]{background:rgba(255,255,255,.28);color:#fff;font-weight:600}
 
 /* grid and tiles (same look as the extension) */
-#pages{width:100%;display:flex;justify-content:center;touch-action:pan-y}
+#pages{width:100%;display:flex;justify-content:center;touch-action:pan-y;overflow-x:clip} /* the slide-in animation must not widen the page (a phone would pan) */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,var(--cell));width:min(100%,calc(var(--cols)*var(--cell)));row-gap:var(--rgap);justify-content:center;align-items:start}
 .tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;border-radius:14px;color:#fff;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer;position:relative;-webkit-touch-callout:none}
 @media (hover:hover){.tile:hover{background:var(--hov)}}

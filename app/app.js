@@ -4,7 +4,7 @@
    localStorage, and the last downloaded data in IndexedDB so the page shows instantly and offline.
    Background: Bing photo of the day (through bing.biturl.top, which allows CORS) or a solid colour. */
 'use strict';
-const VER='1.0.0';
+const VER='1.0.1';
 const CLIENT_ID='975088999698-qgfq11h7vq2asjo0808093d2pmbrvjn7.apps.googleusercontent.com';
 const SCOPE='https://www.googleapis.com/auth/drive.appdata email';
 const API='https://www.googleapis.com/drive/v3/files',FILE='hnewtab.json';
@@ -181,6 +181,21 @@ for(const d of ['fd','set','find'])$(d).addEventListener('click',e=>{if(e.target
 let sx=0,sy=0,st=0;
 $('pages').addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
 $('pages').addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st<600&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1)},{passive:true});
+
+// mouse wheel / trackpad on a computer = next / previous group. A sideways scroll always switches; an up/down wheel
+// switches when the page has nothing to scroll, or when the pointer is over the clock or the group buttons.
+let wAcc=0,wIdle=0,wLock=false;
+addEventListener('wheel',e=>{
+  if(e.ctrlKey||document.querySelector('dialog[open]')||G.length<2)return;
+  const x=Math.abs(e.deltaX)>Math.abs(e.deltaY),d=x?e.deltaX:e.deltaY;if(!d)return;
+  const scrolls=document.documentElement.scrollHeight>innerHeight+2;
+  if(!x&&scrolls&&!e.target.closest('#top,#groups'))return;
+  e.preventDefault();
+  const now=Date.now();if(now-wIdle>200){wAcc=0;wLock=false}wIdle=now; // a new gesture starts after a short pause
+  if(wLock)return;                                             // one group per flick (trackpads keep sending momentum)
+  wAcc+=e.deltaMode===1?d*33:d;
+  if(Math.abs(wAcc)>=(x?60:40)){step(wAcc>0?1:-1);wAcc=0;wLock=true}
+},{passive:false});
 
 /* ---------- clock ---------- */
 function tick(){
