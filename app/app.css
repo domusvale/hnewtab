@@ -48,6 +48,7 @@ button,input,select{font:inherit;color:inherit}
 .ic img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 .ic.letter{border-radius:22%;overflow:hidden}
 .lt{display:block;max-width:86%;font-weight:600;line-height:1.08;text-align:center;white-space:nowrap;pointer-events:none}
+.lt.pre{white-space:pre}
 .lt.wrap{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
 .lb{max-width:100%;color:var(--lbC);font-weight:var(--lbW);font-size:var(--lbS);line-height:1.3;text-align:center;text-shadow:var(--lbFx);font-family:var(--fLb);
   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lbL);overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}

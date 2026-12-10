@@ -4,7 +4,7 @@
    localStorage, and the last downloaded data in IndexedDB so the page shows instantly and offline.
    Background: Bing photo of the day (through bing.biturl.top, which allows CORS) or a solid colour. */
 'use strict';
-const VER='1.0.4';
+const VER='1.0.5';
 const CLIENT_ID='975088999698-qgfq11h7vq2asjo0808093d2pmbrvjn7.apps.googleusercontent.com';
 const SCOPE='https://www.googleapis.com/auth/drive.appdata email';
 const API='https://www.googleapis.com/drive/v3/files',FILE='hnewtab.json';
@@ -127,12 +127,16 @@ const colorFor=s=>{let h=0;for(const ch of s||'?')h=(h*31+ch.codePointAt(0))>>>0
 const letters=t=>{const a=Array.from((t||'?').trim());return /[a-z0-9]/i.test(a[0]||'')?a.slice(0,2).join(''):(a[0]||'?')};
 const letterOf=s=>s.letter||{text:letters(s.title),bg:colorFor(s.title),fg:'#ffffff'};
 const mctx=document.createElement('canvas').getContext('2d');
-function fitLetter(el,text,box){
-  mctx.font='600 100px '+(getComputedStyle(document.body).fontFamily||'sans-serif');
-  const W=s=>Math.max(1,mctx.measureText(s).width)/100,w=W(text),word=Math.max(...text.split(/\s+/).map(W)),inner=box*0.84,n=[...text].length;
-  let best={k:1,fs:Math.min(box*0.46,inner/w)};
-  for(let k=2;k<=Math.min(5,n);k++){const fs=Math.min(inner/(k*1.1),inner/(Math.max(word,w/k)*1.15));if(fs>best.fs*1.08)best={k,fs}}
-  el.style.fontSize=Math.max(6,best.fs).toFixed(1)+'px';el.classList.toggle('wrap',best.k>1);el.style.webkitLineClamp=best.k>1?best.k:'';
+// same as the extension: L = {text, sz (size %), b (bold)}; a typed line break is kept, otherwise up to 5 lines by itself
+function fitLetter(el,L,box){
+  const text=String(L.text||'?'),wt=L.b?800:600,sz=+L.sz,sc=(sz>=30&&sz<=150?sz:100)/100;
+  mctx.font=wt+' 100px '+(getComputedStyle(document.body).fontFamily||'sans-serif');
+  const W=s=>Math.max(1,mctx.measureText(s).width)/100,inner=box*0.84;let best;
+  if(/\n/.test(text)){const ls=text.split('\n'),k=ls.length;best={k,fs:Math.min(box*0.46,inner/(k*1.1),inner/(Math.max(...ls.map(W))*1.05)),pre:true}}
+  else{const w=W(text),word=Math.max(...text.split(/\s+/).map(W)),n=[...text].length;best={k:1,fs:Math.min(box*0.46,inner/w)};
+    for(let k=2;k<=Math.min(5,n);k++){const fs=Math.min(inner/(k*1.1),inner/(Math.max(word,w/k)*1.15));if(fs>best.fs*1.08)best={k,fs}}}
+  el.style.fontSize=Math.max(6,best.fs*sc).toFixed(1)+'px';el.style.fontWeight=wt;
+  el.classList.toggle('pre',!!best.pre);el.classList.toggle('wrap',!best.pre&&best.k>1);el.style.webkitLineClamp=!best.pre&&best.k>1?best.k:'';
 }
 const okImg=u=>typeof u==='string'&&/^(data:image\/|https:)/.test(u);
 const okUrl=u=>typeof u==='string'&&/^(https?|mailto|ftp):/i.test(u);
@@ -141,7 +145,7 @@ function icon(s,box,cls){
   const sp=document.createElement('span');if(cls)sp.className=cls;
   if(okImg(s.icon)){const im=new Image();im.src=s.icon;im.alt='';im.decoding='async';if(s.round&&cls)im.style.borderRadius=s.round+'%';sp.append(im)}
   else{const L=letterOf(s);if(cls)sp.classList.add('letter');sp.style.background=L.bg||'transparent';if(s.round!=null)sp.style.borderRadius=s.round+'%';
-    const t=document.createElement('span');t.className='lt';t.textContent=L.text||'?';t.style.color=L.fg||'#fff';fitLetter(t,L.text||'?',box);sp.append(t)}
+    const t=document.createElement('span');t.className='lt';t.textContent=L.text||'?';t.style.color=L.fg||'#fff';fitLetter(t,L,box);sp.append(t)}
   return sp;
 }
 function tile(s){
